@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class TodosComponent {
 
-  todos: string[] = [];
+  todos: any[] = [];
 
   newTodo: string = '';
 
@@ -24,7 +24,10 @@ export class TodosComponent {
       return;
     }
 
-    this.todos.push(this.newTodo.trim());
+    this.todos.push({
+      title: this.newTodo,
+      completed: false
+    });
 
     this.newTodo = '';
   }
@@ -32,4 +35,16 @@ export class TodosComponent {
   deleteTodo(index: number): void {
     this.todos.splice(index, 1);
   }
+
+  toggleTodo(todo: any): void {
+    todo.completed = !todo.completed;
+  }
+  editTodo(todo: any): void {
+  const updatedTitle = prompt('Edit your todo:', todo.title);
+
+  if (updatedTitle !== null && updatedTitle.trim() !== '') {
+    todo.title = updatedTitle.trim();
+  }
+}
+
 }
