@@ -45,6 +45,10 @@ export class TodosComponent {
   if (updatedTitle !== null && updatedTitle.trim() !== '') {
     todo.title = updatedTitle.trim();
   }
+
+
+
 }
+
 
 }
